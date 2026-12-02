@@ -69,3 +69,8 @@ DESIGN-airbnb.md
 # Assets descargados: se regeneran con `npm run images`
 # Descomentá si el repositorio debe quedar liviano y las fotos se generan en build.
 # assets/img/*.webp
+
+# Scripts de inspección puntual: capturas de pantalla y volcados de clases.
+# No son parte del entregable ni del flujo documentado en README.
+tmp-*
+.impeccable/
