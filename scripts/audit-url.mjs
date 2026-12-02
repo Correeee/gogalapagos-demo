@@ -141,7 +141,11 @@ function readSchemas(html) {
 
 function readImages(html) {
     const tags = html.match(/<img\b[^>]*>/gi) || [];
-    const missingAlt = tags.filter((tag) => !attr(tag, "alt").trim());
+
+    // `alt=""` es válido: marca la imagen como decorativa y es lo que se usa
+    // en el logo del header. Lo que falta de verdad es el atributo, no el texto.
+    const hasAltAttr = (tag) => /\salt\s*=/.test(tag);
+    const missingAlt = tags.filter((tag) => !hasAltAttr(tag));
     const missingDims = tags.filter(
         (tag) => !attr(tag, "width") || !attr(tag, "height")
     );
