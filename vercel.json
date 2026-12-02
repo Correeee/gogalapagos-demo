@@ -29,33 +29,17 @@
     ],
     "redirects": [
         {
-            "comment": "trailingSlash normaliza la peticion ANTES de evaluar los redirects, asi que /cruceros llega al matcher como /cruceros/. Cada regla necesita la variante con barra; sin ella el usuario cae en un 404. (.*) cubre ademas los niveles internos.",
-            "source": "/cruceros",
+            "source": "/cruceros(/.*)?",
             "destination": "/cruises/",
             "permanent": true
         },
         {
-            "source": "/cruceros/(.*)",
-            "destination": "/cruises/",
-            "permanent": true
-        },
-        {
-            "source": "/itinerarios",
+            "source": "/itinerarios(/.*)?",
             "destination": "/itineraries/",
             "permanent": true
         },
         {
-            "source": "/itinerarios/(.*)",
-            "destination": "/itineraries/",
-            "permanent": true
-        },
-        {
-            "source": "/blog/8-days-galapagos-itinerary",
-            "destination": "/itineraries/8-day-galapagos-cruise/",
-            "permanent": true
-        },
-        {
-            "source": "/blog/8-days-galapagos-itinerary/(.*)",
+            "source": "/blog/8-days-galapagos-itinerary(/.*)?",
             "destination": "/itineraries/8-day-galapagos-cruise/",
             "permanent": true
         }
