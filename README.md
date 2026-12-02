@@ -25,6 +25,7 @@ cuando falta la barra final, 404 real con [`404.html`](404.html:1) y cache inmut
 | `npm run images:force` | Vuelve a descargar todas, reemplazando las existentes |
 | `npm run logo` | Convierte `assets/img/logo.jpg` en `logo.webp`, `logo-192.png`, `favicon-32.png` y `apple-touch-icon.png` |
 | `npm run audit -- <url>` | Audita title, meta, canonical, H1, saltos de jerarquía, JSON-LD y `alt` de cualquier URL |
+| `npm run meta` | Recorre el `sitemap.xml` publicado y marca el title o la meta description que se truncan |
 | `npm run domain` | Sólo muestra cuántas veces aparece el dominio placeholder (modo seco) |
 | `npm run domain -- <url>` | Reemplaza el placeholder por el dominio real publicando en canonical, OG, sitemap y JSON-LD |
 | `npm run check` | `node --check` sobre todos los scripts y el JS del sitio |

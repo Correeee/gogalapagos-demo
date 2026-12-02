@@ -12,8 +12,9 @@
         "images:force": "node scripts/fetch-images.mjs --force",
         "logo": "node scripts/process-logo.mjs",
         "audit": "node scripts/audit-url.mjs",
+        "meta": "node scripts/check-meta.mjs",
         "domain": "node scripts/set-domain.mjs",
-        "check": "node --check scripts/serve.mjs && node --check scripts/fetch-images.mjs && node --check scripts/process-logo.mjs && node --check scripts/audit-url.mjs && node --check scripts/set-domain.mjs && node --check assets/js/itinerary.js && node --check assets/js/nav.js && node --check assets/js/motion.js && echo OK"
+        "check": "node --check scripts/serve.mjs && node --check scripts/fetch-images.mjs && node --check scripts/process-logo.mjs && node --check scripts/audit-url.mjs && node --check scripts/check-meta.mjs && node --check scripts/set-domain.mjs && node --check assets/js/itinerary.js && node --check assets/js/nav.js && node --check assets/js/motion.js && echo OK"
     },
     "devDependencies": {
         "sharp": "^0.33.5"
