@@ -1,0 +1,57 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca versionar credenciales)
+.env
+.env.local
+.env.*.local
+
+# Build y despliegue
+.vercel/
+.netlify/
+dist/
+
+# Sistema operativo y editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+
+# ---------------------------------------------------------------------------
+# Material interno del caso práctico: NO se publica.
+#
+# El repositorio es el entregable "código" del enunciado: el sitio y su
+# documentación técnica. Todo lo que sea preparación, notas de trabajo o el
+# documento de la empresa queda fuera, porque expone el proceso interno y
+# revela qué partes de la prueba siguen sin cerrar.
+# ---------------------------------------------------------------------------
+
+# Enunciado de la empresa (material de terceros, se envía por mail y no se versiona).
+# Se usa un glob porque el nombre del archivo lleva acento y la normalización
+# Unicode cambia según el sistema: una regla literal no siempre coincide.
+*.pdf
+Cas*practico*
+
+# Documento de estrategia interno: contiene decisiones en borrador y supuestos
+# sin resolver. La versión final es el PDF de entrega, no este archivo.
+PRD-caso-practico-GO-Galapagos.md
+
+# Auditoría interna de requisitos: lista bloqueantes y huecos pendientes.
+ENTREGA.md
+
+# Notas de trabajo con tareas por completar.
+CAPTURAS-PENDIENTES.md
+
+# Estado del proyecto: marca el avance real y los riesgos abiertos.
+ROADMAP.md
+
+# Análisis de sistema de diseño ajeno (referencia de estudio, no es parte del
+# prototipo ni obra propia).
+DESIGN-airbnb.md
+
+# Assets descargados: se regeneran con `npm run images`
+# Descomentá si el repositorio debe quedar liviano y las fotos se generan en build.
+# assets/img/*.webp

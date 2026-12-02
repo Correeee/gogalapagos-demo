@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Bloqueos innecesarios evitados: CSS y JS deben ser rastreados para
+# que Google pueda renderizar las páginas correctamente.
+
+Disallow: /assets/img/fallback.svg
+
+Sitemap: https://galapagosgeorge.example.com/sitemap.xml

@@ -1,0 +1,56 @@
+{
+    "version": 3,
+    "cleanUrls": true,
+    "trailingSlash": true,
+    "headers": [
+        {
+            "source": "/assets/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        },
+        {
+            "source": "/(.*)",
+            "headers": [
+                {
+                    "key": "X-Content-Type-Options",
+                    "value": "nosniff"
+                },
+                {
+                    "key": "Referrer-Policy",
+                    "value": "strict-origin-when-cross-origin"
+                }
+            ]
+        }
+    ],
+    "redirects": [
+        {
+            "source": "/cruceros",
+            "destination": "/cruises/",
+            "permanent": true
+        },
+        {
+            "source": "/cruceros/:path*",
+            "destination": "/cruises/:path*",
+            "permanent": true
+        },
+        {
+            "source": "/itinerarios",
+            "destination": "/itineraries/",
+            "permanent": true
+        },
+        {
+            "source": "/itinerarios/:path*",
+            "destination": "/itineraries/:path*",
+            "permanent": true
+        },
+        {
+            "source": "/blog/8-days-galapagos-itinerary",
+            "destination": "/itineraries/8-day-galapagos-cruise/",
+            "permanent": true
+        }
+    ]
+}
