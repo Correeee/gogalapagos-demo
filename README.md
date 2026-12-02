@@ -34,6 +34,8 @@ export crudo del planificador no se versiona porque trae datos de la cuenta.
 | `npm run audit -- <url>` | Audita title, meta, canonical, H1, saltos de jerarquía, JSON-LD y `alt` de cualquier URL |
 | `npm run meta` | Recorre el `sitemap.xml` publicado y marca el title o la meta description que se truncan |
 | `npm run links` | Sigue cada enlace interno del sitemap y reporta los que no devuelven 200 |
+| `npm run social` | Comprueba `og:image`, `twitter:card` y `twitter:image` en las 10 páginas |
+| `npm run alt` | Revisa que los `alt` sean descriptivos (cuatro palabras o más) y no falte el atributo |
 | `npm run domain` | Sólo muestra cuántas veces aparece el dominio placeholder (modo seco) |
 | `npm run domain -- <url>` | Reemplaza el placeholder por el dominio real publicando en canonical, OG, sitemap y JSON-LD |
 | `npm run check` | `node --check` sobre todos los scripts y el JS del sitio |
