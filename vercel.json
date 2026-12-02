@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "$schema": "https://openapi.vercel.sh/vercel.json",
     "cleanUrls": true,
     "trailingSlash": true,
     "headers": [
