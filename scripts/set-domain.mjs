@@ -13,6 +13,14 @@
  *
  * Sin argumentos sólo muestra qué archivos serían afectados (modo seco).
  *
+ * En Vercel no hay terminal: el script se ejecuta en el build leyendo la URL
+ * del propio proyecto desde el entorno. El orden de preferencia es:
+ *
+ *   1. argumento de la CLI (desarrollo local)
+ *   2. SITE_ORIGIN (dominio propio, ej. https://cruceros.midominio.com)
+ *   3. VERCEL_PROJECT_PRODUCTION_URL (el dominio de producción del proyecto)
+ *   4. VERCEL_URL (el deploy puntual, útil en previews)
+ *
  * Acepta la URL con o sin barra final y con o sin protocolo: se normaliza a
  * origen, porque lo que se reemplaza es el host, no la ruta.
  */
@@ -80,9 +88,32 @@ function rel(file) {
     return path.relative(process.cwd(), file).replace(/\\/g, "/");
 }
 
+// De dónde sale el dominio cuando no hay argumento.
+function targetFromEnv() {
+    const candidates = [
+        ["SITE_ORIGIN", process.env.SITE_ORIGIN],
+        ["VERCEL_PROJECT_PRODUCTION_URL", process.env.VERCEL_PROJECT_PRODUCTION_URL],
+        ["VERCEL_URL", process.env.VERCEL_URL]
+    ];
+
+    for (const [name, value] of candidates) {
+        if (value && String(value).trim()) {
+            return { target: String(value).trim(), source: name };
+        }
+    }
+
+    return { target: null, source: null };
+}
+
 async function main() {
-    const target = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
+    const fromCli = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
+    const fromEnv = fromCli ? { target: null, source: null } : targetFromEnv();
+    const target = fromCli || fromEnv.target;
     const origin = target ? normalizeOrigin(target) : null;
+
+    // En el build de Vercel no queremos romper el deploy si falta la variable:
+    // se avisa y se sigue con el placeholder.
+    const runningOnVercel = Boolean(process.env.VERCEL);
 
     const files = await walk(process.cwd());
 
@@ -115,6 +146,14 @@ async function main() {
         console.log("");
         console.log("  Modo seco: no se escribió nada.");
         console.log("");
+
+        if (runningOnVercel) {
+            console.log("  Se está ejecutando en Vercel y no hay URL disponible.");
+            console.log("  Definí SITE_ORIGIN en las variables del proyecto.");
+            console.log("");
+            return;
+        }
+
         console.log("  Para aplicar:");
         console.log("    npm run domain -- https://tu-dominio.com");
         console.log("");
@@ -122,6 +161,16 @@ async function main() {
     }
 
     if (!origin) {
+        // Si el origen viene del entorno y está mal, se avisa pero no se corta
+        // el build: el sitio es válido, sólo queda con el placeholder.
+        if (fromEnv.source) {
+            console.error("");
+            console.error(`  ${fromEnv.source} no es un dominio válido: ${target}`);
+            console.error("  El build sigue, pero los canonical quedan en el placeholder.");
+            console.error("");
+            return;
+        }
+
         console.error("");
         console.error(`  Dominio inválido: ${target}`);
         console.error("  Esperaba algo como https://mi-sitio.vercel.app");
@@ -130,6 +179,9 @@ async function main() {
     }
 
     console.log(`  Destino:      ${origin}`);
+    if (fromEnv.source) {
+        console.log(`  Origen:       ${fromEnv.source}`);
+    }
     console.log("");
 
     for (const { file, content, count } of matches) {
@@ -141,9 +193,12 @@ async function main() {
     console.log("");
     console.log(`  Listo. ${total} apariciones reemplazadas por ${origin}`);
     console.log("");
-    console.log("  Siguiente paso: revisar que el sitemap y el robots.txt");
-    console.log("  apunten al dominio nuevo, y volver a correr npm run check.");
-    console.log("");
+
+    if (!fromEnv.source) {
+        console.log("  Siguiente paso: revisar que el sitemap y el robots.txt");
+        console.log("  apunten al dominio nuevo, y volver a correr npm run check.");
+        console.log("");
+    }
 }
 
 main().catch((error) => {

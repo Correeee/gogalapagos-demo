@@ -45,15 +45,34 @@ npx vercel --prod
 [`vercel.json`](vercel.json:1) ya configura `cleanUrls`, `trailingSlash: true`, cache de assets y
 las redirecciones 301 desde las rutas en español de la versión anterior del PRD.
 
-Después del primer despliegue hay que apuntar los canonical al dominio real. Un solo comando:
+Hay dos formas de apuntar los canonical al dominio real.
+
+**En local, antes de publicar.** Un comando reescribe los archivos y después se commitea:
 
 ```bash
 npm run domain -- https://galapagos-george.vercel.app
+git add -A && git commit -m "Canonical al dominio de producción" && git push
 ```
 
-El script normaliza la URL a origen, recorre `.html`, `.xml`, `.txt`, `.json` y `.md`, y salta
-`node_modules`, `.git`, `.vercel`, `.netlify` y `dist`. Sin argumento entra en modo seco y sólo
-informa cuántas apariciones hay de `galapagosgeorge.example.com`.
+**En el build de Vercel.** Vercel no tiene terminal ni permite invocar scripts, pero sí ejecuta
+comandos de build. El script detecta el entorno y toma la URL del proyecto por su cuenta, en este
+orden: `SITE_ORIGIN`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL`. Para activarlo hay que fijar
+el comando de build en el panel del proyecto:
+
+| Ajuste | Valor |
+|---|---|
+| Framework Preset | `Other` |
+| Build Command | `node scripts/set-domain.mjs` |
+| Output Directory | *(vacío)* |
+| Install Command | *(por defecto)* |
+
+Con `SITE_ORIGIN` definido en *Environment Variables* se controla el dominio explícitamente; sin
+esa variable el build usa el dominio que Vercel asignó al proyecto. Si falta todo, el script avisa
+pero **no rompe el deploy**: el sitio se publica igual, con el placeholder en los canonical.
+
+El script normaliza la URL a origen y recorre `.html`, `.xml`, `.txt` y `.json`. Salta
+`node_modules`, `.git`, `.vercel`, `.netlify` y `dist`, y no toca los `.md` porque ahí el
+placeholder aparece como texto explicativo. Sin argumento entra en modo seco.
 
 ### Netlify
 
