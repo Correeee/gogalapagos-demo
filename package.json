@@ -17,9 +17,12 @@
         "social": "node scripts/check-social.mjs",
         "alt": "node scripts/check-alt.mjs",
         "domain": "node scripts/set-domain.mjs",
-        "check": "node --check scripts/serve.mjs && node --check scripts/fetch-images.mjs && node --check scripts/process-logo.mjs && node --check scripts/audit-url.mjs && node --check scripts/check-meta.mjs && node --check scripts/check-links.mjs && node --check scripts/check-social.mjs && node --check scripts/check-alt.mjs && node --check scripts/set-domain.mjs && node --check assets/js/itinerary.js && node --check assets/js/nav.js && node --check assets/js/motion.js && echo OK"
+        "pdf": "node scripts/build-pdf.mjs",
+        "check": "node --check scripts/build-pdf.mjs && node --check scripts/serve.mjs && node --check scripts/fetch-images.mjs && node --check scripts/process-logo.mjs && node --check scripts/audit-url.mjs && node --check scripts/check-meta.mjs && node --check scripts/check-links.mjs && node --check scripts/check-social.mjs && node --check scripts/check-alt.mjs && node --check scripts/set-domain.mjs && node --check assets/js/itinerary.js && node --check assets/js/nav.js && node --check assets/js/motion.js && echo OK"
     },
     "devDependencies": {
+        "marked": "^18.4.0",
+        "puppeteer-core": "^26.0.0",
         "sharp": "^0.33.5"
     }
 }

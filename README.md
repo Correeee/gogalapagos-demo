@@ -7,7 +7,7 @@ inglés para el mercado de EE. UU.
 ## Ejecutar en local
 
 ```bash
-npm install     # sólo la primera vez: instala sharp para el pipeline de imágenes
+npm install     # sólo la primera vez: instala sharp (imágenes) y marked + puppeteer-core (PDF)
 npm run dev     # http://localhost:8000
 ```
 
@@ -38,7 +38,30 @@ export crudo del planificador no se versiona porque trae datos de la cuenta.
 | `npm run alt` | Revisa que los `alt` sean descriptivos (cuatro palabras o más) y no falte el atributo |
 | `npm run domain` | Sólo muestra cuántas veces aparece el dominio placeholder (modo seco) |
 | `npm run domain -- <url>` | Reemplaza el placeholder por el dominio real publicando en canonical, OG, sitemap y JSON-LD |
+| `npm run pdf` | Genera el PDF de entrega desde `ENTREGABLES/02-DOCUMENTO-ENTREGA.md` |
+| `npm run pdf -- --measure` | Además reporta cuánto ocupa cada sección y avisa si alguna se desborda |
 | `npm run check` | `node --check` sobre todos los scripts y el JS del sitio |
+
+### PDF de entrega
+
+[`scripts/build-pdf.mjs`](scripts/build-pdf.mjs:1) convierte el Markdown de
+[`ENTREGABLES/02-DOCUMENTO-ENTREGA.md`](ENTREGABLES/02-DOCUMENTO-ENTREGA.md:1) en el PDF que se
+adjunta al mail, con el nombre que pide el enunciado:
+
+```bash
+npm run pdf
+# → ENTREGABLES/Caso-practico-GO-Galapagos-Desarrollador-Web-SEO.pdf
+```
+
+No descarga ningún navegador: usa el Chrome o Edge ya instalados a través de `puppeteer-core`. En
+Windows y macOS los encuentra solo; si está en una ruta rara, se indica con la variable `PDF_CHROME`.
+Cada encabezado `## Página N — …` del Markdown abre una página nueva, así que el paginado del PDF
+sigue al del documento.
+
+El brief admite **5 páginas** y el script avisa si el resultado se pasa. Con `--measure` imprime la
+ocupación real de cada sección a la altura útil de una A4 y el desborde horizontal de tablas y
+bloques de código, que es el dato con el que se decide qué comprimir. Con `--html` deja además el
+HTML intermedio, útil para revisar el paginado sin abrir el PDF.
 
 ### Logo
 
@@ -158,3 +181,4 @@ Lo que se controla antes de publicar una versión:
 - [`DESIGN.md`](DESIGN.md:1) — arquitectura, tokens, componentes y capa de comportamiento
 - [`IMAGES.md`](IMAGES.md:1) — nombres, tamaños y prompts de todas las imágenes
 - [`assets/img/CREDITS.md`](assets/img/CREDITS.md:1) — licencias y atribución de las fotos
+- [`ENTREGABLES/00-LEEME.md`](ENTREGABLES/00-LEEME.md:1) — qué se envía, en qué orden y qué queda pendiente

@@ -55,6 +55,10 @@ CAPTURAS-PENDIENTES.md
 # Borrador del documento de entrega: tiene los huecos marcados en rojo.
 BORRADOR-PDF.md
 
+# Carpeta de entrega: contiene el mail al reclutador y el documento de trabajo.
+# El destinatario recibe el PDF y los enlaces, no estos archivos fuente.
+ENTREGABLES/
+
 # Estado del proyecto: marca el avance real y los riesgos abiertos.
 ROADMAP.md
 
