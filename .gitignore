@@ -5,6 +5,9 @@ node_modules/
 # Los números ya están destilados en keywords.csv y en BORRADOR-PDF.md.
 Keyword Stats*
 
+# Respuesta cruda de PageSpeed Insights: es una consulta, no un dato del proyecto.
+psi.json
+
 # Variables de entorno (nunca versionar credenciales)
 .env
 .env.local
