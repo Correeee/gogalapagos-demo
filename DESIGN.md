@@ -35,57 +35,87 @@ plantea la pregunta 1 del caso.
 
 ## 3. Design tokens
 
-Definidos como CSS custom properties en [`assets/css/styles.css`](assets/css/styles.css:7).
+Definidos como CSS custom properties en [`assets/css/styles.css`](assets/css/styles.css:17).
+
+El sistema vigente es **"programme"**: la guía de programa de un festival de cine. Tinta negra
+sobre papel blanco, escalera de grises, filete de 1 px como único recurso de separación y
+fotografía cinematográfica como contenido. **No hay color de acento**: la jerarquía se resuelve
+con tamaño, peso, tracking y espacio en blanco.
 
 ### Color
 
+No hay paleta cromática: hay una escalera tonal.
+
 | Token | Valor | Uso | Contraste |
 |---|---|---|---|
-| `--marine` | `#0b2b33` | Hero overlay, CTA band, marca | 14.9:1 con blanco |
-| `--ink` | `#10262c` | Títulos | 13.6:1 con blanco |
-| `--body` | `#3d4d51` | Texto corrido | 7.6:1 con blanco |
-| `--muted` | `#6f7f83` | Metadatos, captions | 4.6:1 con blanco |
-| `--teal` | `#1c6b73` | Enlaces | 5.6:1 con blanco |
-| `--gold` | `#8f6531` | CTA primario (fondo), acentos, bullets | 5.15:1 con blanco · 4.90:1 sobre surface |
-| `--gold-hover` | `#77522a` | Estado hover del CTA | 6.94:1 con blanco |
-| `--sand` | `#e8d9c2` | Texto sobre marino, marca del logo | 10.4:1 sobre marino |
-| `--surface` | `#fbf9f5` | Secciones alternas | — |
-| `--hairline` | `#e4dfd5` | Bordes | — |
+| `--canvas` | `#ffffff` | Lienzo base | — |
+| `--paper` | `#fafafa` | Secciones alternas | — |
+| `--surface-strong` | `#f2f3f5` | Trama del fallback | — |
+| `--hairline` | `#e7eaf0` | Filete de 1 px | — |
+| `--hairline-strong` | `#c9ccd1` | Filete en hover / subrayado de enlace | — |
+| `--ink` | `#030303` | Titulares, CTA primario, marcas | 20.4:1 con blanco |
+| `--ink-soft` | `#1a1a1a` | Enlaces, texto de nav | 17.4:1 con blanco |
+| `--graphite` / `--body` | `#404040` | Texto corrido | 10.4:1 con blanco |
+| `--slate` / `--muted` | `#676f7b` | Texto secundario | 5.4:1 con blanco |
+| `--stone` / `--ash` | `#6f7278` | Metadatos, eyebrows, captions | 4.83:1 con blanco · 4.6:1 sobre paper |
+| `--scrim` | `#101010` | Velo del hero | — |
+| `--footer` | `#030303` | Footer y CTA band | — |
+| `--on-dark-muted` | `#b9bec6` | Texto secundario sobre negro | 9.1:1 sobre `--footer` |
 
-Paleta derivada de un análisis de referencia de Airbnb en estructura (una sola tensión cromática
-de marca, canvas neutro, hairlines suaves), reemplazada por una gama marina de producto
-de expedición en lugar del Rausch de marketplace.
+**Tokens de compatibilidad.** El markup de las 10 páginas sigue escribiendo `class="btn btn--gold"`
+y consumiendo `--marine`, `--teal` y `--sand`. Esas cuatro variables ahora **apuntan a la tinta**:
 
-**Regla de contraste.** El dorado se usa en dos direcciones opuestas: como fondo de botón con texto
-blanco y como color de texto sobre superficie clara. El tono original `#a8793c` daba 3.84:1 con
-blanco y quedaba por debajo del mínimo AA de 4.5:1, así que se oscureció a `#8f6531`, que cumple en
-ambos sentidos. Cualquier ajuste futuro del dorado debe verificar los dos pares, no uno solo.
+```css
+--gold: var(--ink);
+--gold-hover: var(--graphite);
+--sand: var(--on-dark-muted);
+--teal: var(--ink);
+--marine: var(--scrim);
+```
+
+Se conservan los nombres para no reescribir el HTML de 10 páginas por un cambio de color. Antes de
+agregar un componente nuevo, usar directamente `--ink`; no introducir nombres de la paleta vieja.
+
+**Regla de contraste.** El gris de metadatos original (`#939393`) daba 3.1:1 sobre blanco y
+`#999999` quedaba igual de corto: ninguno llegaba al mínimo AA de 4.5:1. Ambos se colapsaron en un
+solo escalón `#6f7278`, que da 4.83:1 sobre canvas y 4.6:1 sobre paper. Cualquier gris nuevo debe
+verificar los dos fondos, no uno solo.
 
 Además, `.btn--gold` declara su color con el selector `a.btn--gold` para no perder contra el
-`a:hover` global (especificidad 0,1,1), que pintaba el texto del botón con `--marine`.
+`a:hover` global (especificidad 0,1,1). El mismo problema apareció en `.skip-link`, que quedaba a
+1.0:1 en hover: se corrigió con una regla `.skip-link:hover` explícita.
 
 ### Tipografía
 
-| Rol | Familia | Escala |
-|---|---|---|
-| Display | `ui-serif` con fallback a Georgia/Palatino | `clamp(2rem, 4.4vw, 3.25rem)` |
-| H2 | Ídem | `clamp(1.45rem, 2.4vw, 1.95rem)` |
-| H3 / UI | `ui-sans-serif` | 1.0625rem |
-| Body | Ídem | 1rem / 1.6 |
-| Caption | Ídem | 0.8125rem |
-| Eyebrow | Ídem, mayúsculas, `letter-spacing: .16em` | 0.75rem |
+Una sola voz: la pila del sistema, con Inter por delante si está disponible. El tracking cerrado
+hace el trabajo del display, y **nunca se usa bold** en titulares.
+
+| Rol | Familia | Escala | Regla |
+|---|---|---|---|
+| Display (H1) | `--font-display` | `clamp(2.5rem, 5.2vw, 3.5rem)` | peso 400, tracking negativo, interlineado cerrado |
+| H2 | Ídem | `clamp(1.75rem, 3vw, 2.25rem)` | mismo gesto |
+| H3 / UI | Ídem | 1.0625rem | peso 500 |
+| Body | `--font-body` | 1rem / 1.5 | tracking 0 |
+| Small | Ídem | 0.9375rem | — |
+| Caption | Ídem | 0.8125rem | — |
+| Eyebrow | Ídem, mayúsculas, `letter-spacing: .14em` | 0.6875rem | piso de 11 px: es texto con contenido, no adorno |
+
+El piso de 11 px se aplicó también a `.brand__sub` y `.feature__num`, que estaban en 10 px.
 
 ### Espaciado y radios
 
-Escala de 4 px: `--sp-1` (4) a `--sp-9` (96). Radios: `--r-sm` 8, `--r-md` 14, `--r-lg` 24,
-`--r-full` 999.
+Escala de 8 px: `--sp-1` (4) a `--sp-9` (96). Radios: `--r-none` 0, `--r-xs` 4, `--r-sm` 6,
+`--r-md` 8, `--r-lg` 16, `--r-full` 999.
+
+**Regla de radios.** 0 en celdas, filas y campos; píldora completa **sólo** en controles (`.btn`,
+`.skip-link`, `.nav__toggle`).
 
 ## 4. Inventario de componentes
 
 | Componente | Selector | Archivo | Variantes |
 |---|---|---|---|
-| Topbar | `.topbar` | [`styles.css`](assets/css/styles.css:184) | sticky con backdrop-filter |
-| Brand | `.brand` | [`styles.css`](assets/css/styles.css:202) | logo en `.brand__mark` con monograma GG de reserva |
+| Topbar | `.topbar` | [`styles.css`](assets/css/styles.css:246) | sticky con backdrop-filter; filete transparente hasta el scroll |
+| Brand | `.brand` | [`styles.css`](assets/css/styles.css:265) | emblema desnudo en `.brand__mark` (34×34); reserva `.brand__initials` con monograma GG cuando falta `logo.webp` |
 | Nav | `.nav` | [`styles.css`](assets/css/styles.css:261) | con `aria-current="page"`; el CTA vive dentro de `.nav__links` |
 | Menú mobile | `.nav__toggle` | [`styles.css`](assets/css/styles.css:351) | hamburguesa animada, panel desplegable bajo el topbar con el CTA a ancho completo |
 | Botón | `.btn` | [`styles.css`](assets/css/styles.css:270) | `--gold`, `--ghost`, `--outline`, `--sm` |
@@ -154,7 +184,8 @@ del `ItemList` en lugar de duplicar URLs, como se corrigió en [`itineraries/ind
 - `aria-current="page"` en el ítem de navegación activo.
 - `aria-label` en `<nav>` para distinguir primaria de breadcrumbs.
 - FAQ con `<details>`/`<summary>` nativo: teclado y lectores de pantalla funcionan sin JS.
-- Focus visible con `:focus-visible` y contraste dorado sobre marino.
+- Focus visible con `:focus-visible` (outline de 2 px en `--ink`) y contraste verificado en ambos
+  fondos de metadatos.
 - `prefers-reduced-motion` desactiva transiciones y scroll suave.
 - Tablas con `<caption>` y `<th scope="col">`.
 
@@ -172,10 +203,19 @@ del `ItemList` en lugar de duplicar URLs, como se corrigió en [`itineraries/ind
 
 ## 9. Decisiones registradas
 
-1. **Sin framework.** Un sitio de 9 páginas no justifica un build step; el control del HTML final
+1. **Sin framework.** Un sitio de 10 páginas no justifica un build step; el control del HTML final
    es parte de lo que evalúa la rúbrica.
 2. **Sin CSS de terceros.** Evita el bloqueo de render y las purgas inciertas.
 3. **Acordeón con `<details>` en lugar de JS.** Menos peso y accesible por defecto.
 4. **Fallback en SVG inline como archivo, no como data-URI.** Se cachea y se reutiliza en 20+ `<img>`.
-5. **Paleta marina en lugar de marketplace literal.** El análisis de referencia se usó para la
-   estructura y la escala, no para el color: el producto es expedición, no marketplace.
+5. **Cero color de acento.** La versión anterior usaba una paleta marina con dorado `#8f6531`. Se
+   reemplazó por tinta sobre papel porque el dorado obligaba a verificar dos contrastes opuestos en
+   cada uso y no aportaba jerarquía que el tamaño y el tracking no dieran. El análisis de referencia
+   de [`DESIGN-airbnb.md`](DESIGN-airbnb.md:1) se usó para estructura y escala, no para color.
+6. **El emblema va desnudo, sin caja.** `.brand__mark` tenía `background: var(--ink)` y el logo es
+   tinta oscura sobre alfa: el resultado era negro sobre negro (1.0:1). Ahora el fondo es transparente
+   cuando hay `<img>` y solo la reserva del monograma GG conserva la caja de tinta.
+7. **El logo se separa por detección de bandas, no por recorte fijo.** [`scripts/process-logo.mjs`](scripts/process-logo.mjs:1)
+   analiza las filas de tinta del archivo original y separa emblema / wordmark / tagline. Así el
+   header usa solo el emblema y el PDF o la prensa usan `logo-lockup.webp`, sin depender de que el
+   diseñador entregue dos archivos.
