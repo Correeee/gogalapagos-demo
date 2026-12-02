@@ -1,6 +1,10 @@
 # Dependencias
 node_modules/
 
+# Export crudo del planificador de Google Ads: trae datos de la cuenta, no del proyecto.
+# Los números ya están destilados en keywords.csv y en BORRADOR-PDF.md.
+Keyword Stats*
+
 # Variables de entorno (nunca versionar credenciales)
 .env
 .env.local

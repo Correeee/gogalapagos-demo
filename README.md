@@ -16,6 +16,13 @@ replica el comportamiento de Vercel: clean URLs (`/cruises/` sirve `cruises/inde
 cuando falta la barra final, 404 real con [`404.html`](404.html:1) y cache inmutable para
 `/assets/`. Con `--port=3000` cambia el puerto.
 
+### Datos de keywords
+
+[`keywords.csv`](keywords.csv:1) tiene las 8 keywords con volumen mensual (EE. UU., inglés), el
+índice de dificultad 0–100, la intención y la página asignada. Los números son de un export de
+Google Keyword Planner del 2 de diciembre de 2026, período noviembre 2025 – octubre 2026. El
+export crudo del planificador no se versiona porque trae datos de la cuenta.
+
 ### Scripts
 
 | Comando | Qué hace |
